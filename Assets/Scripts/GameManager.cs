@@ -12,6 +12,9 @@ public class GameManager : MonoBehaviour
     public int killCount = 0;
     public TMP_Text killCountText;
 
+    [Header("Lose condition")]
+    public GameObject loseScreen;
+
     private void OnEnable()
     {
         Enemy.OnEnemyKilled += AddKill;
@@ -46,6 +49,7 @@ public class GameManager : MonoBehaviour
             stopTime = true;
             timeLeft = 0;
             timer.text = "Time Left: 0";
+            loseScreen.SetActive(true);
         }
     }
 
