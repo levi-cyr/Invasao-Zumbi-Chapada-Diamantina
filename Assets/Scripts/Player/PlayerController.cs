@@ -14,16 +14,20 @@ public class PlayerController : MonoBehaviour
 
     [Header("Player Control")]
     public float speed = 1.0f;
+    public float runSpeed = 2.0f;
+    float currentSpeed;
     public Transform aim;
 
-    // Propriedade pública para o script Shoot saber se o player está andando
+    // propriedade pública para o script Shoot saber se o player está andando
     public bool IsWalking { get; private set; } = false;
+    public bool IsRunning { get; private set; } = false;
 
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
         anim = GetComponent<Animator>();
         mainCam = Camera.main;
+        currentSpeed = speed;
     }
 
     void Update()
@@ -37,7 +41,7 @@ public class PlayerController : MonoBehaviour
     {
         if (input != Vector2.zero)
         {
-            rb.MovePosition(rb.position + input * speed * Time.fixedDeltaTime);
+            rb.MovePosition(rb.position + input * currentSpeed * Time.fixedDeltaTime);
         }
 
         // Se estiver andando, o aim segue o teclado; se estiver parado, segue o mouse
@@ -66,6 +70,17 @@ public class PlayerController : MonoBehaviour
         }
 
         input = new Vector2(moveX, moveY).normalized;
+
+        if (IsWalking && Input.GetKey(KeyCode.LeftShift))
+        {
+            IsRunning = true;
+            currentSpeed = runSpeed;
+        }
+        else
+        {
+            IsRunning = false;
+            currentSpeed = speed;
+        }
     }
 
     void ProccessAim()
