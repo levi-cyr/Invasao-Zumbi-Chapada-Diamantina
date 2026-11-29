@@ -9,9 +9,23 @@ public class MenuManager : MonoBehaviour
     [Header("Extra screen")]
     public GameObject controlScreen;
     public GameObject ruleScreen;
-    public void PlayGame()
+    public GameObject characterSelectScreen;
+
+    public void OpenCharacterSelect() // Ligue no botão Play principal
     {
-        SceneManager.LoadScene(cena); // carrega a cena que o jogo vai rodar
+        characterSelectScreen.SetActive(true);
+    }
+
+    public void CloseCharacterSelect() // Ligue no botão X dessa tela
+    {
+        characterSelectScreen.SetActive(false);
+    }
+
+    public void SelectCharacterAndPlay(int characterIndex) // 0 = Personagem 1, 1 = Personagem 2
+    {
+        PlayerPrefs.SetInt("SelectedCharacter", characterIndex);
+        PlayerPrefs.Save();
+        SceneManager.LoadScene(cena);
     }
 
     public void OpenControls()
