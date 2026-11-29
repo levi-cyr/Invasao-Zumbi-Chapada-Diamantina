@@ -22,7 +22,7 @@ public class GameManager : MonoBehaviour
     public Shoot shootScript;
 
     [Header("Audio do tiro")]
-    [SerializeField] AudioSource shotSfx;
+    [SerializeField] AudioSource sfxSource;
     [SerializeField] AudioClip[] shotClips;
     [SerializeField] Vector2 pitchRange = new(0.95f, 1.05f);
 
@@ -103,10 +103,18 @@ public class GameManager : MonoBehaviour
 
     public void PlayShotSound()
     {
-        if (shotSfx == null || shotClips == null || shotClips.Length == 0) return;
+        if (sfxSource == null || shotClips == null || shotClips.Length == 0) return;
 
         AudioClip clip = shotClips[Random.Range(0, shotClips.Length)];
-        shotSfx.pitch = Random.Range(pitchRange.x, pitchRange.y);
-        shotSfx.PlayOneShot(clip);
+        sfxSource.pitch = Random.Range(pitchRange.x, pitchRange.y);
+        sfxSource.PlayOneShot(clip);
+    }
+
+    public void PlaySFX(AudioClip clip, float volumeScale = 1f)
+    {
+        if (sfxSource == null || clip == null) return;
+
+        sfxSource.pitch = 1f; // reseta o pitch caso o tiro tenha alterado antes
+        sfxSource.PlayOneShot(clip, volumeScale);
     }
 }

@@ -18,6 +18,10 @@ public class Player : MonoBehaviour
     Health healthScript;
     Shoot shootScript;
 
+    [Header("Audio Clips")]
+    public AudioClip healClip;
+    public AudioClip collectAmmoClip;
+
     private void Start()
     {
         healthScript = GetComponent<Health>();
@@ -36,13 +40,14 @@ public class Player : MonoBehaviour
 
         if (collision.gameObject.CompareTag("Medkit"))
         {
-            if (healthScript.currentHealth == healthScript.maxHealth) return; // se ta de vida cheia nada acontece feijoada
+            if (healthScript.currentHealth == healthScript.maxHealth) return;
 
-            healthScript.currentHealth++; // aumenta vida com medkit
+            healthScript.currentHealth++;
             healEffect.SetActive(true);
             healthScript.UpdateHealthBar();
-            Destroy(collision.gameObject); // destroi o medkit
+            Destroy(collision.gameObject);
 
+            GameManager.Instance?.PlaySFX(healClip, 3f);
             StartCoroutine(TurnOffEffects());
         }
 
@@ -50,10 +55,11 @@ public class Player : MonoBehaviour
         {
             if (shootScript.currentAmmo == shootScript.maxAmmo) return; // se ta com munição cheia nada acontece, é só p n frustrar o player fazendo perder a munição, mas se ele pega tendo 14 ai fodase problema dele 
 
-            shootScript.currentAmmo += 15;
+            shootScript.currentAmmo = 30;
             collectAmmoEffect.SetActive(true);
             Destroy(collision.gameObject);
 
+            GameManager.Instance?.PlaySFX(collectAmmoClip);
             StartCoroutine(TurnOffEffects());
         }
     }

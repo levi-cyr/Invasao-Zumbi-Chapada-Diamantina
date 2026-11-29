@@ -1650,6 +1650,10 @@ MonoBehaviour:
   loseScreen: {fileID: 1121877961}
   playerObject: {fileID: 672452754}
   shootScript: {fileID: 672452763}
+  sfxSource: {fileID: 1415501783}
+  shotClips:
+  - {fileID: 8300000, guid: 973c30beefd6bd6fcb72a2a6a17af6e6, type: 3}
+  pitchRange: {x: 0.95, y: 1.05}
 --- !u!1001 &484304633
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -20557,6 +20561,8 @@ MonoBehaviour:
   collectAmmoEffect: {fileID: 1883172144}
   scoreText: {fileID: 103567876}
   gameManager: {fileID: 481752978}
+  healClip: {fileID: 8300000, guid: fd72a4cb2647e2fe9a669fa66cb218ef, type: 3}
+  collectAmmoClip: {fileID: 8300000, guid: f36ece17870a68ff2a2edf9d9fc117a9, type: 3}
 --- !u!114 &672452766
 MonoBehaviour:
   m_ObjectHideFlags: 0
