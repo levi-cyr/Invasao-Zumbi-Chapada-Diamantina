@@ -18,6 +18,7 @@ public class Shoot : MonoBehaviour
     private void Start()
     {
         playerController = GetComponent<PlayerController>();
+        shootTimer = shootCooldown;
         currentAmmo = maxAmmo; // inicia com a quantidade máxima de balas
     }
 
@@ -40,6 +41,8 @@ public class Shoot : MonoBehaviour
             GameObject intBullet = Instantiate(bullet, aim.position, aim.rotation);
             intBullet.GetComponent<Rigidbody2D>().AddForce(-aim.up * fireForce, ForceMode2D.Impulse);
             Destroy(intBullet, 1f);
+            GameManager.Instance?.PlayShotSound();
         }
+
     }
 }

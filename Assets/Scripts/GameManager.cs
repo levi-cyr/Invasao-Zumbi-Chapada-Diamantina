@@ -3,6 +3,8 @@ using TMPro;
 
 public class GameManager : MonoBehaviour
 {
+    public static GameManager Instance { get; private set; }
+
     public TMP_Text timer;
     public TMP_Text currentAmmoText;
     float timeLeft = 120f;
@@ -18,6 +20,22 @@ public class GameManager : MonoBehaviour
     public GameObject playerObject;
 
     public Shoot shootScript;
+
+    [Header("Audio do tiro")]
+    [SerializeField] AudioSource shotSfx;
+    [SerializeField] AudioClip[] shotClips;
+    [SerializeField] Vector2 pitchRange = new(0.95f, 1.05f);
+
+    private void Awake()
+    {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        Instance = this;
+    }
 
     private void OnEnable()
     {
@@ -45,7 +63,7 @@ public class GameManager : MonoBehaviour
     {
         if (!stopTime)
         {
-            timeLeft = timeLeft - Time.deltaTime;
+            timeLeft -= Time.deltaTime;
             timer.text = "Time left: " + timeLeft.ToString("F0");
         }
 
@@ -81,5 +99,14 @@ public class GameManager : MonoBehaviour
         {
             killCountText.text = "Kill Count: " + killCount;
         }
+    }
+
+    public void PlayShotSound()
+    {
+        if (shotSfx == null || shotClips == null || shotClips.Length == 0) return;
+
+        AudioClip clip = shotClips[Random.Range(0, shotClips.Length)];
+        shotSfx.pitch = Random.Range(pitchRange.x, pitchRange.y);
+        shotSfx.PlayOneShot(clip);
     }
 }
