@@ -19849,7 +19849,7 @@ MonoBehaviour:
   maxHealth: 10
   currentHealth: 0
   healthBarFill: {fileID: 1898062216}
-  invulnerabilityDuration: 1
+  invulnerabilityDuration: 1.5
   deathScreen: {fileID: 1121877961}
 --- !u!114 &672452765
 MonoBehaviour:
@@ -438451,10 +438451,10 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_Sprite: {fileID: -5576685416563272651, guid: f1f41c072525c52bd996f93cfe623d1b, type: 3}
-  m_Type: 0
+  m_Type: 3
   m_PreserveAspect: 0
   m_FillCenter: 1
-  m_FillMethod: 4
+  m_FillMethod: 0
   m_FillAmount: 1
   m_FillClockwise: 1
   m_FillOrigin: 0
