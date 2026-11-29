@@ -8,7 +8,7 @@ Game developed for the **Game Programming** course. Created using the Unity Engi
 > **Advisor:** Murilo Boratto <br>
 > **Created by:** Levi and JP (A.K.A. João Pedro Lobo Oliveira)
 
-Play the game clicking [here](https://www.youtube.com/watch?v=dQw4w9WgXcQ)
+Play the game clicking [here](https://play.unity.com/en/games/95fec7ac-c2a6-4447-9149-57cec1f1c5a3/invasao-zumbi-na-chapada-diamantina)
 
 
 ### 📚 Referência
