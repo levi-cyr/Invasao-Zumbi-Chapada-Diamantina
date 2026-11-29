@@ -8,6 +8,7 @@ public class Player : MonoBehaviour
     public GameObject playerObject;
     public GameObject winScreen;
     public GameObject healEffect;
+    public GameObject collectAmmoEffect;
 
     [Header("Text")]
     public TMP_Text scoreText;
@@ -15,10 +16,12 @@ public class Player : MonoBehaviour
     [Header("Scripts")]
     public GameManager gameManager;
     Health healthScript;
+    Shoot shootScript;
 
     private void Start()
     {
         healthScript = GetComponent<Health>();
+        shootScript = GetComponent<Shoot>();
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
@@ -43,9 +46,15 @@ public class Player : MonoBehaviour
             StartCoroutine(TurnOffEffects());
         }
 
-        if (collision.gameObject.CompareTag("Bullet"))
+        if (collision.gameObject.CompareTag("Ammo"))
         {
+            if (shootScript.currentAmmo == shootScript.maxAmmo) return; // se ta com munição cheia nada acontece, é só p n frustrar o player fazendo perder a munição, mas se ele pega tendo 14 ai fodase problema dele 
 
+            shootScript.currentAmmo = 15;
+            collectAmmoEffect.SetActive(true);
+            Destroy(collision.gameObject);
+
+            StartCoroutine(TurnOffEffects());
         }
     }
 
@@ -53,5 +62,6 @@ public class Player : MonoBehaviour
     {
         yield return new WaitForSeconds(1f);
         healEffect.SetActive(false);
+        collectAmmoEffect.SetActive(false);
     }
 }

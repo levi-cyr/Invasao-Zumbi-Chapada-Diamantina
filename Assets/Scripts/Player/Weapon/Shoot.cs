@@ -12,16 +12,20 @@ public class Shoot : MonoBehaviour
     public float shootCooldown = 0.6f;
     float shootTimer = 0.5f;
 
+    public int currentAmmo;
+    public int maxAmmo = 15; // quantidade maxima de bala na arma
+
     private void Start()
     {
         playerController = GetComponent<PlayerController>();
+        currentAmmo = maxAmmo; // inicia com a quantidade máxima de balas
     }
 
     void Update()
     {
         shootTimer += Time.deltaTime;
 
-        if (Input.GetMouseButton(0) && !playerController.IsWalking)
+        if (Input.GetMouseButton(0) && !playerController.IsWalking && currentAmmo > 0) // só atira se eu apertar o botao esquerdo do mouse, o player estiver parado e a munição atual for maior que 0
         {
             OnShoot();
         }
@@ -31,6 +35,7 @@ public class Shoot : MonoBehaviour
     {
         if (shootTimer > shootCooldown)
         {
+            currentAmmo--; // perde 1 munição
             shootTimer = 0;
             GameObject intBullet = Instantiate(bullet, aim.position, aim.rotation);
             intBullet.GetComponent<Rigidbody2D>().AddForce(-aim.up * fireForce, ForceMode2D.Impulse);

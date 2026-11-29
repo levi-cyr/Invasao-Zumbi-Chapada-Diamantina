@@ -4,6 +4,7 @@ using TMPro;
 public class GameManager : MonoBehaviour
 {
     public TMP_Text timer;
+    public TMP_Text currentAmmoText;
     float timeLeft = 120f;
     public bool stopTime;
 
@@ -15,6 +16,8 @@ public class GameManager : MonoBehaviour
     [Header("Lose condition")]
     public GameObject loseScreen;
     public GameObject playerObject;
+
+    public Shoot shootScript;
 
     private void OnEnable()
     {
@@ -35,6 +38,7 @@ public class GameManager : MonoBehaviour
     void Update()
     {
         Timer();
+        CurrentAmmo();
     }
 
     void Timer()
@@ -53,6 +57,11 @@ public class GameManager : MonoBehaviour
             loseScreen.SetActive(true);
             playerObject.SetActive(false);
         }
+    }
+
+    void CurrentAmmo()
+    {
+        currentAmmoText.text = "Current Ammo: " + shootScript.currentAmmo;
     }
 
     void AddKill()
