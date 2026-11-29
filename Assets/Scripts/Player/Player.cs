@@ -59,7 +59,7 @@ public class Player : MonoBehaviour
             collectAmmoEffect.SetActive(true);
             Destroy(collision.gameObject);
 
-            GameManager.Instance?.PlaySFX(collectAmmoClip);
+            GameManager.Instance?.PlaySFX(collectAmmoClip, 0.2f);
             StartCoroutine(TurnOffEffects());
         }
     }

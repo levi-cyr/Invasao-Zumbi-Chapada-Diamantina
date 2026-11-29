@@ -1101,7 +1101,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9203217849108424372, guid: 19b067d7482478d55a4bac0238e6e839, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 8.22944
+      value: 7.671
       objectReference: {fileID: 0}
     - target: {fileID: 9203217849108424372, guid: 19b067d7482478d55a4bac0238e6e839, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1529,7 +1529,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 2df5a9a97320f7554bd116424e40e181, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 0.2
+  m_Volume: 0.1
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -20561,7 +20561,7 @@ MonoBehaviour:
   collectAmmoEffect: {fileID: 1883172144}
   scoreText: {fileID: 103567876}
   gameManager: {fileID: 481752978}
-  healClip: {fileID: 8300000, guid: fd72a4cb2647e2fe9a669fa66cb218ef, type: 3}
+  healClip: {fileID: 8300000, guid: 8ea1486ee7efa714c8c0260cad0c7a49, type: 3}
   collectAmmoClip: {fileID: 8300000, guid: f36ece17870a68ff2a2edf9d9fc117a9, type: 3}
 --- !u!114 &672452766
 MonoBehaviour:
