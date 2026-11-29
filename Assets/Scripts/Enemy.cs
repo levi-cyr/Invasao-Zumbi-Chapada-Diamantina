@@ -17,9 +17,19 @@ public class Enemy : MonoBehaviour
 
     bool isDead = false;
 
+    [Header("Animação")]
+    public float stoppingDistance = 0.15f;
+    Animator anim;
+    Vector2 rawDirection;
+    Vector2 snappedDirection;
+    Vector2 lastMoveDirection = Vector2.down;
+    bool isMoving = false;
+
+
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        anim = GetComponent<Animator>();
     }
 
     void Start()
@@ -29,19 +39,51 @@ public class Enemy : MonoBehaviour
 
     void Update()
     {
-        if (target)
+        if (isDead || target == null)
         {
-            Vector3 direction = (target.position - transform.position).normalized;
-            moveDirection = direction;
+            isMoving = false;
+            rawDirection = Vector2.zero;
+            snappedDirection = Vector2.zero;
+            Animate();
+            return;
         }
+
+        Vector2 toTarget = target.position - transform.position;
+        float distance = toTarget.magnitude;
+
+        if (distance > stoppingDistance)
+        {
+            isMoving = true;
+            rawDirection = toTarget.normalized;
+
+            int x = Mathf.RoundToInt(rawDirection.x);
+            int y = Mathf.RoundToInt(rawDirection.y);
+            snappedDirection = new Vector2(x, y);
+
+            if (snappedDirection != Vector2.zero)
+            {
+                lastMoveDirection = snappedDirection.normalized;
+            }
+        }
+        else
+        {
+            isMoving = false;
+            rawDirection = Vector2.zero;
+            snappedDirection = Vector2.zero;
+        }
+
+        Animate();
     }
 
     void FixedUpdate()
     {
-        if (target)
+        if (isDead || !isMoving)
         {
-            rb.linearVelocity = new Vector2(moveDirection.x, moveDirection.y) * speed;
+            rb.linearVelocity = Vector2.zero;
+            return;
         }
+
+        rb.linearVelocity = rawDirection * speed;
     }
 
     public void TakeDamage(float damage)
@@ -64,5 +106,16 @@ public class Enemy : MonoBehaviour
             Health playerHealth = collision.gameObject.GetComponent<Health>();
             playerHealth?.TakeDamage(1);
         }
+    }
+
+    void Animate()
+    {
+        if (anim == null) return;
+
+        anim.SetFloat("MoveX", snappedDirection.x);
+        anim.SetFloat("MoveY", snappedDirection.y);
+        anim.SetFloat("MoveMagnitude", isMoving ? 1f : 0f);
+        anim.SetFloat("LastMoveX", lastMoveDirection.x);
+        anim.SetFloat("LastMoveY", lastMoveDirection.y);
     }
 }
