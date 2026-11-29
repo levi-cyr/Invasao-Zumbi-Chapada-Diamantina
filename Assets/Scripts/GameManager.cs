@@ -14,6 +14,7 @@ public class GameManager : MonoBehaviour
 
     [Header("Lose condition")]
     public GameObject loseScreen;
+    public GameObject playerObject;
 
     private void OnEnable()
     {
@@ -50,6 +51,7 @@ public class GameManager : MonoBehaviour
             timeLeft = 0;
             timer.text = "Time Left: 0";
             loseScreen.SetActive(true);
+            playerObject.SetActive(false);
         }
     }
 
