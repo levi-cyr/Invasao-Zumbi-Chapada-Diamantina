@@ -6,7 +6,7 @@ TagManager:
   tags:
   - Win
   - Medkit
-  - Bullet
+  - Ammo
   layers:
   - Default
   - TransparentFX
