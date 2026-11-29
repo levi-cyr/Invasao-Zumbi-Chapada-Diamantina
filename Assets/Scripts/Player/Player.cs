@@ -50,7 +50,7 @@ public class Player : MonoBehaviour
         {
             if (shootScript.currentAmmo == shootScript.maxAmmo) return; // se ta com munição cheia nada acontece, é só p n frustrar o player fazendo perder a munição, mas se ele pega tendo 14 ai fodase problema dele 
 
-            shootScript.currentAmmo = 15;
+            shootScript.currentAmmo = shootScript.currentAmmo + 15;
             collectAmmoEffect.SetActive(true);
             Destroy(collision.gameObject);
 

@@ -13,7 +13,7 @@ public class Shoot : MonoBehaviour
     float shootTimer = 0.5f;
 
     public int currentAmmo;
-    public int maxAmmo = 15; // quantidade maxima de bala na arma
+    public int maxAmmo = 30; // quantidade maxima de bala na arma
 
     private void Start()
     {
