@@ -1,12 +1,15 @@
 using System.Collections;
-using JetBrains.Annotations;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class Health : MonoBehaviour
 {
     [Header("Health settings")]
     public float maxHealth = 10;
     public float currentHealth;
+
+    [Header("UI")]
+    public Image healthBarFill;
 
     [Header("INVENCIVEL")]
     public float invulnerabilityDuration = 1.0f;
@@ -25,6 +28,8 @@ public class Health : MonoBehaviour
         spriteRenderer = GetComponent<SpriteRenderer>();
         playerController = GetComponent<PlayerController>();
         playerAnim = GetComponent<Animator>();
+
+        UpdateHealthBar();
     }
 
     public void TakeDamage(float damage)
@@ -37,6 +42,8 @@ public class Health : MonoBehaviour
         currentHealth -= damage;
         currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
 
+        UpdateHealthBar();
+
         if (currentHealth <= 0)
         {
             Die();
@@ -44,6 +51,13 @@ public class Health : MonoBehaviour
         else
         {
             StartCoroutine(InvulnerabilityRoutine());
+        }
+    }
+    void UpdateHealthBar()
+    {
+        if (healthBarFill != null)
+        {
+            healthBarFill.fillAmount = currentHealth / maxHealth;
         }
     }
 
