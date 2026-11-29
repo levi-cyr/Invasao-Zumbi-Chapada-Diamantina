@@ -53,7 +53,7 @@ public class Health : MonoBehaviour
             StartCoroutine(InvulnerabilityRoutine());
         }
     }
-    void UpdateHealthBar()
+    public void UpdateHealthBar()
     {
         if (healthBarFill != null)
         {
