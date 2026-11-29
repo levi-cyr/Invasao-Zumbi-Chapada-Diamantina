@@ -11,7 +11,7 @@ public class Player : MonoBehaviour
         if (collision.gameObject.CompareTag("Win") && gameManager.canWin)
         {
             winScreen.SetActive(true);
-            scoreText.text = "Pontuação Final: " + gameManager.killCount;
+            scoreText.text = "Pontuacao Final: " + gameManager.killCount;
         }
     }
 }
